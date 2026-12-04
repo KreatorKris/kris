@@ -52,12 +52,28 @@ background(255, 195, 0);
 //fill in middle
   circle(250, 50, 25);
 
-  //ornament
+  //circle ornament
   strokeWeight(2)
   stroke("black")
   line(40, 60, 40, 45);
   fill("red");
   circle(40, 60, 20);
+
+  //square ornament
+  strokeWeight(2);
+  stroke("black");
+  line(80, 100, 80, 85);
+  fill("yellow");
+  square(65, 100, 30);
+
+  //triangle ornament
+  strokeWeight(2);
+  stroke("black");
+  line(100, 140, 100, 185);
+  fill("blue");
+  triangle(85, 185, 115, 185, 100, 155);
+
+
 
 //more ornaments
   for(let i = 0; i < x.length; i++) { /*the for loop repeats the ornament code for every ornament in the arrays.
