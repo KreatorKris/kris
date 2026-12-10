@@ -9,7 +9,7 @@ To remove the ornaments, press any key.
 //declaring variables, but these are the 2 arrays
 let x = [] //stores the horiztonal position(left/right)
 let y = [] //stores the vertical position(up/down)
-let fifi = new ornament
+let list = []
 
 function setup() { //runs once the sketch starts
 createCanvas(500, 500); //the canvas
@@ -73,18 +73,14 @@ background(255, 195, 0);
   line(100, 140, 100, 185);
   fill("blue");
   triangle(85, 185, 115, 185, 100, 155);
-
+}
 
 
 //more ornaments
-  for(let i = 0; i < x.length; i++) { /*the for loop repeats the ornament code for every ornament in the arrays.
+  for(let i = 0; i < list.length; i++) { /*the for loop repeats the ornament code for every ornament in the arrays.
   "i" starts at 0 but increases by 1 each time until it reaches the number of ornaments. (the array slots)
   its like: i = what will happen, 0 = first ornament, 1 = second ornament, 2 = third ornament, etc..*/
-  strokeWeight(2);
-  stroke("black")
-  line(x[i], y[i], x[i], y[i] - 15); //line uses x1, y1, x2, y2. -15 moves the end of the line 15 up. (always keeps the line ontop of the ornament)
-  fill("red");
-  circle(x[i], y[i], 20);} //will draw the red circle at the saved x and y position. 20 means 20 wide (keeps the circle in its consisant size)
+  list[i].show()
 }
 /*NTS: the "for" loop goes through all the positions saved in the arrays and draws a circle&line for every ornament.
 the array is saving where to draw and the loop goes through the saved place to draw and draws it.*/
@@ -94,12 +90,54 @@ the array is saving where to draw and the loop goes through the saved place to d
 function mousePressed() {
 if (mouseX > 60 && mouseX < 440) { /*the if statement will check if the mouse is between 60 and 440(the tree).
 if it is, an ornament will be added to the tree, if not then nothing will be added.*/
-x.push(mouseX); //saves the mouses horiztonal positon in xray
-y.push(mouseY); //saves the mouses vertical positon in the yray
+list.push(mouseX); //saves the mouses horiztonal positon in xray
+list.push(mouseY); //saves the mouses vertical positon in the yray
+
+let ornament = new Ornament(mouseX, mouseY);
+list.push(ornament)
+
+
 }}
 
 //delete ornaments when a key is pressed
 function keyPressed() {
-x.pop(); //removes last saved position from xray
-y.pop(); //removed last saved position from yray
+list.pop(); //removes last saved position
+
+}
+
+class Ornament{
+  constructor(tempX, tempY, tempShape){
+    this.x = tempX
+    this.y = tempY
+    this.shape = tempShape
+  }
+
+  show(){
+    if(this.shape == "Circle"){
+    strokeWeight(2);
+  stroke("black")
+  line(this.x, this.y, this.x, this.y - 15); //line uses x1, y1, x2, y2. -15 moves the end of the line 15 up. (always keeps the line ontop of the ornament)
+  fill("red");
+  circle(this.x, this.y, 20); //will draw the red circle at the saved x and y position. 20 means 20 wide (keeps the circle in its consisant size)
+}
+/*NTS: the "for" loop goes through all the positions saved in the arrays and draws a circle&line for every ornament.
+the array is saving where to draw and the loop goes through the saved place to draw and draws it.*/
+
+    
+    else if(this.shape == "Square"){
+
+    }
+    else if(this.shape == "Triangle"){
+
+
+    }
+
+
+
+  }
+
+
+
+
+
 }
