@@ -90,8 +90,8 @@ the array is saving where to draw and the loop goes through the saved place to d
 function mousePressed() {
 if (mouseX > 60 && mouseX < 440) { /*the if statement will check if the mouse is between 60 and 440(the tree).
 if it is, an ornament will be added to the tree, if not then nothing will be added.*/
-list.push(mouseX); //saves the mouses horiztonal positon in xray
-list.push(mouseY); //saves the mouses vertical positon in the yray
+list.push(mouseX); //saves the mouses horiztonal positon in xrray
+list.push(mouseY); //saves the mouses vertical positon in the yrray
 
 let ornament = new Ornament(mouseX, mouseY);
 list.push(ornament)
@@ -101,7 +101,7 @@ list.push(ornament)
 
 //delete ornaments when a key is pressed
 function keyPressed() {
-list.pop(); //removes last saved position
+list.pop(); //removes last saved position in array
 
 }
 
@@ -125,6 +125,11 @@ the array is saving where to draw and the loop goes through the saved place to d
 
     
     else if(this.shape == "Square"){
+    strokeWeight(2);
+    stroke("black");
+   line(this.x, this.y, this.x, this.y);
+   fill("yellow");
+    square(this.x, this.y, 30);
 
     }
     else if(this.shape == "Triangle"){
