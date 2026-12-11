@@ -115,10 +115,10 @@ class Ornament{
   show(){
     if(this.shape == "Circle"){
     strokeWeight(2);
-  stroke("black")
-  line(this.x, this.y, this.x, this.y - 15); //line uses x1, y1, x2, y2. -15 moves the end of the line 15 up. (always keeps the line ontop of the ornament)
-  fill("red");
-  circle(this.x, this.y, 20); //will draw the red circle at the saved x and y position. 20 means 20 wide (keeps the circle in its consisant size)
+    stroke("black")
+    line(this.x, this.y, this.x, this.y - 15); //line uses x1, y1, x2, y2. -15 moves the end of the line 15 up. (always keeps the line ontop of the ornament)
+    fill("red");
+    circle(this.x, this.y, 20); //will draw the red circle at the saved x and y position. 20 means 20 wide (keeps the circle in its consisant size)
 }
 /*NTS: the "for" loop goes through all the positions saved in the arrays and draws a circle&line for every ornament.
 the array is saving where to draw and the loop goes through the saved place to draw and draws it.*/
@@ -127,14 +127,18 @@ the array is saving where to draw and the loop goes through the saved place to d
     else if(this.shape == "Square"){
     strokeWeight(2);
     stroke("black");
-   line(this.x, this.y, this.x, this.y);
-   fill("yellow");
+    line(this.x, this.y, this.x, this.y);
+    fill("yellow");
     square(this.x, this.y, 30);
 
     }
     else if(this.shape == "Triangle"){
-
-
+    strokeWeight(2);
+    stroke("black");
+    line(this.x, this.y, this.x, this.y);
+    fill("blue");
+    triangle(this.x, this.y, this.x, this.y, this.x, this.y);
+    
     }
 
 
