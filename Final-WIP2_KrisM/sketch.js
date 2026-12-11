@@ -32,7 +32,7 @@ background(255, 195, 0);
 
 
 //star picture
-  loadImage("Star");{
+  loadImage(libraries, "Star");{
   image(250, 5, 50);
   }
 
