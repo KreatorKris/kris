@@ -31,6 +31,11 @@ background(255, 195, 0);
   square(200, 350, 100);
 
 
+//star picture
+  loadImage("Star");{
+  image(250, 5, 50);
+  }
+
 //the star
   noStroke();
   fill("yellow");
@@ -117,7 +122,6 @@ class Ornament{
 
 
 keyPressed();{
- 
   show();{
     if(key === 'r'){
     if(this.shape == "Circle"){
@@ -126,7 +130,7 @@ keyPressed();{
     line(this.x, this.y, this.x, this.y - 15); //line uses x1, y1, x2, y2. -15 moves the end of the line 15 up. (always keeps the line ontop of the ornament)
     fill("red");
     circle(this.x, this.y, 20); //will draw the red circle at the saved x and y position. 20 means 20 wide (keeps the circle in its consisant size)
-      }}}
+    }}}
 /*NTS: the "for" loop goes through all the positions saved in the arrays and draws a circle&line for every ornament.
 the array is saving where to draw and the loop goes through the saved place to draw and draws it.*/
 
