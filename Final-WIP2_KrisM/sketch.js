@@ -7,16 +7,15 @@ To remove the ornaments, press any key.
 */
 
 //declaring variables, but these are the 2 arrays
-let x = [] //stores the horiztonal position(left/right)
-let y = [] //stores the vertical position(up/down)
 let list = []
+let star;
 
 function setup() { //runs once the sketch starts
 createCanvas(500, 500); //the canvas
 }
 
 
-function draw(){ //will draw tree, stars and ornaments in {}
+function draw(){ //will draw tree, stars and ornaments within {}
 background(255, 195, 0);
   
 //the tree
@@ -30,11 +29,6 @@ background(255, 195, 0);
   fill(100, 20, 0);
   square(200, 350, 100);
 
-
-//star picture
-  loadImage(libraries, "Star");{
-  image(250, 5, 50);
-  }
 
 //the star
   noStroke();
@@ -80,6 +74,8 @@ background(255, 195, 0);
   triangle(85, 185, 115, 185, 100, 155);
 }
 
+  prel
+
 
 //more ornaments
   for(let i = 0; i < list.length; i++) { /*the for loop repeats the ornament code for every ornament in the arrays.
@@ -93,23 +89,40 @@ the array is saving where to draw and the loop goes through the saved place to d
 
 //add ornaments when mouse is pressed
 function keyPressed() {
-if (mouseX > 60 && mouseX < 440 & key === 'r', 'y', 'b') { /*the if statement will check if the mouse is between 60 and 440(the tree).
+if (mouseX > 60 && mouseX < 440 ) { /*the if statement will check if the mouse is between 60 and 440(the tree).
 if it is, an ornament will be added to the tree, if not then nothing will be added.*/
-list.push(mouseX); //saves the mouses horiztonal positon in xrray
-list.push(mouseY); //saves the mouses vertical positon in the yrray
 
-let ornament = new Ornament(mouseX, mouseY);
+if(key === 'r'){ 
+let ornament = new Ornament(mouseX, mouseY, "Circle");
 list.push(ornament)
 
+}
 
-}}
+if(key === 'y'){
+let ornament = new Ornament(mouseX, mouseY, "Square");
+list.push(ornament)
+
+}
+
+if(key === 'b'){
+let ornament = new Ornament(mouseX, mouseY, "Triangle");
+list.push(ornament);
+}
+
+if(key === 's'){
+    saveCanvas(myCanvas.png)
+  }
+
 
 //delete ornaments when a key is pressed
-function keyPressed() {
+
   if(key === 'backspace'){
 list.pop(); //removes last saved position in array
 
+}
 }}
+
+
 /*Example used to help with class: https://p5js.org/reference/p5/class/ */
 
 class Ornament{
@@ -117,20 +130,19 @@ class Ornament{
     this.x = tempX
     this.y = tempY
     this.shape = tempShape
-  }}
+  }
 
 
 
-keyPressed();{
-  show();{
-    if(key === 'r'){
+
+  show(){
     if(this.shape == "Circle"){
     strokeWeight(2);
     stroke("black")
     line(this.x, this.y, this.x, this.y - 15); //line uses x1, y1, x2, y2. -15 moves the end of the line 15 up. (always keeps the line ontop of the ornament)
     fill("red");
     circle(this.x, this.y, 20); //will draw the red circle at the saved x and y position. 20 means 20 wide (keeps the circle in its consisant size)
-    }}}
+    }
 /*NTS: the "for" loop goes through all the positions saved in the arrays and draws a circle&line for every ornament.
 the array is saving where to draw and the loop goes through the saved place to draw and draws it.*/
 
@@ -157,16 +169,5 @@ the array is saving where to draw and the loop goes through the saved place to d
   }
 
 
-function keyPressed(){
-  if(key === 's'){
-    saveCanvas(myCanvas.png)
-
-
-
-  }
-
-
 
 }
-
-
