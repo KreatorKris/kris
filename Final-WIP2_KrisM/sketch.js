@@ -88,7 +88,7 @@ the array is saving where to draw and the loop goes through the saved place to d
 
 //add ornaments when mouse is pressed
 function keyPressed() {
-if (mouseX > 60 && mouseX < 440 & key === 'r') { /*the if statement will check if the mouse is between 60 and 440(the tree).
+if (mouseX > 60 && mouseX < 440 & key === 'r', 'y', 'b') { /*the if statement will check if the mouse is between 60 and 440(the tree).
 if it is, an ornament will be added to the tree, if not then nothing will be added.*/
 list.push(mouseX); //saves the mouses horiztonal positon in xrray
 list.push(mouseY); //saves the mouses vertical positon in the yrray
@@ -101,9 +101,10 @@ list.push(ornament)
 
 //delete ornaments when a key is pressed
 function keyPressed() {
+  if(key === 'backspace'){
 list.pop(); //removes last saved position in array
 
-}
+}}
 /*Example used to help with class: https://p5js.org/reference/p5/class/ */
 
 class Ornament{
@@ -111,16 +112,21 @@ class Ornament{
     this.x = tempX
     this.y = tempY
     this.shape = tempShape
-  }
+  }}
 
-  show(){
+
+
+keyPressed();{
+ 
+  show();{
+    if(key === 'r'){
     if(this.shape == "Circle"){
     strokeWeight(2);
     stroke("black")
     line(this.x, this.y, this.x, this.y - 15); //line uses x1, y1, x2, y2. -15 moves the end of the line 15 up. (always keeps the line ontop of the ornament)
     fill("red");
     circle(this.x, this.y, 20); //will draw the red circle at the saved x and y position. 20 means 20 wide (keeps the circle in its consisant size)
-}
+      }}}
 /*NTS: the "for" loop goes through all the positions saved in the arrays and draws a circle&line for every ornament.
 the array is saving where to draw and the loop goes through the saved place to draw and draws it.*/
 
@@ -147,11 +153,9 @@ the array is saving where to draw and the loop goes through the saved place to d
   }
 
 
-}
-
 function keyPressed(){
   if(key === 's'){
-    saveCanvas
+    saveCanvas(myCanvas.png)
 
 
 
