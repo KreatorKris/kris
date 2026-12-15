@@ -79,9 +79,22 @@ background(255, 195, 0);
 */
   textSize(25);
   fill("red");
-  noStroke
+  noStroke;
   text("Merry Christmas! Time to decorate the tree!", 10, 480);
+  
+  textSize(20);
+  fill("black");
+  text("Instructions:", 10, 30);
 
+  textSize(14);
+  fill("red");
+  text("R Key = Red circle ornament", 10, 50);
+
+  fill("yellow");
+  text("Y Key = Yellow square ornament", 10, 70);
+
+  fill("blue");
+  text("B Key = Blue triangle ornament", 10, 90);
 
 //more ornaments
   // print("Red ornament", list)
