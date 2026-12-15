@@ -9,6 +9,7 @@ To remove the ornaments, press any key.
 //declaring variables, but these are the 2 arrays
 let list = []
 let star;
+let xsize = treeXSize/treeheight * (mouseY-treetop)
 
 function setup() { //runs once the sketch starts
 createCanvas(500, 500); //the canvas
@@ -33,6 +34,9 @@ background(255, 195, 0);
 //the star
   noStroke();
   fill("yellow");
+//tree width/2 = 190 
+//tree width = 380
+//tree height = 300
 
 //top point
   triangle(250, 5, 235, 45, 265, 45);
@@ -52,7 +56,7 @@ background(255, 195, 0);
 //fill in middle
   circle(250, 50, 25);
 
-  //circle ornament
+  /*//circle ornament
   strokeWeight(2)
   stroke("black")
   line(40, 60, 40, 45);
@@ -72,17 +76,21 @@ background(255, 195, 0);
   line(100, 140, 100, 185);
   fill("blue");
   triangle(85, 185, 115, 185, 100, 155);
-}
-
-  prel
+*/
+  textSize(25);
+  fill("red");
+  noStroke
+  text("Merry Christmas! Time to decorate the tree!", 10, 480);
 
 
 //more ornaments
-  for(let i = 0; i < list.length; i++) { /*the for loop repeats the ornament code for every ornament in the arrays.
+  // print("Red ornament", list)
+for(let i = 0; i < list.length; i++) { /*the for loop repeats the ornament code for every ornament in the arrays.
   "i" starts at 0 but increases by 1 each time until it reaches the number of ornaments. (the array slots)
   its like: i = what will happen, 0 = first ornament, 1 = second ornament, 2 = third ornament, etc..*/
   list[i].show()
-}
+  // print("Red Ornament")
+}}
 /*NTS: the "for" loop goes through all the positions saved in the arrays and draws a circle&line for every ornament.
 the array is saving where to draw and the loop goes through the saved place to draw and draws it.*/
 
@@ -93,9 +101,10 @@ if (mouseX > 60 && mouseX < 440 ) { /*the if statement will check if the mouse i
 if it is, an ornament will be added to the tree, if not then nothing will be added.*/
 
 if(key === 'r'){ 
+  print("Circle")
 let ornament = new Ornament(mouseX, mouseY, "Circle");
 list.push(ornament)
-
+  print("list", list)
 }
 
 if(key === 'y'){
@@ -105,6 +114,7 @@ list.push(ornament)
 }
 
 if(key === 'b'){
+  print("Triangle")
 let ornament = new Ornament(mouseX, mouseY, "Triangle");
 list.push(ornament);
 }
@@ -116,7 +126,7 @@ if(key === 's'){
 
 //delete ornaments when a key is pressed
 
-  if(key === 'backspace'){
+  if(key === 'backspace'){ print("Delete")
 list.pop(); //removes last saved position in array
 
 }
@@ -127,6 +137,7 @@ list.pop(); //removes last saved position in array
 
 class Ornament{
   constructor(tempX, tempY, tempShape){
+    this.size = 25
     this.x = tempX
     this.y = tempY
     this.shape = tempShape
@@ -135,13 +146,13 @@ class Ornament{
 
 
 
-  show(){
+  show(){ //print("Red Ornament")
     if(this.shape == "Circle"){
     strokeWeight(2);
     stroke("black")
-    line(this.x, this.y, this.x, this.y - 15); //line uses x1, y1, x2, y2. -15 moves the end of the line 15 up. (always keeps the line ontop of the ornament)
+    line(this.x, this.y, this.x, this.y - this.size); //line uses x1, y1, x2, y2. -15 moves the end of the line 15 up. (always keeps the line ontop of the ornament)
     fill("red");
-    circle(this.x, this.y, 20); //will draw the red circle at the saved x and y position. 20 means 20 wide (keeps the circle in its consisant size)
+    circle(this.x, this.y, this.size); //will draw the red circle at the saved x and y position. 20 means 20 wide (keeps the circle in its consisant size)
     }
 /*NTS: the "for" loop goes through all the positions saved in the arrays and draws a circle&line for every ornament.
 the array is saving where to draw and the loop goes through the saved place to draw and draws it.*/
@@ -150,17 +161,18 @@ the array is saving where to draw and the loop goes through the saved place to d
     else if(this.shape == "Square"){
     strokeWeight(2);
     stroke("black");
-    line(this.x, this.y, this.x, this.y);
+    line(this.x, this.y, this.x, this.y - this.size);
     fill("yellow");
-    square(this.x, this.y, 30);
+    square(this.x-this.size/2, this.y-this.size/2, this.size);
 
     }
     else if(this.shape == "Triangle"){
+      //print("Blue Triangle", this)
     strokeWeight(2);
     stroke("black");
-    line(this.x, this.y, this.x, this.y);
+    line(this.x, this.y, this.x, this.y - this.size/2);
     fill("blue");
-    triangle(this.x, this.y, this.x, this.y, this.x, this.y);
+    triangle(this.x, this.y, this.x-this.size/2, this.y+this.size, this.x+this.size/2, this.y+this.size);
     
     }
 
