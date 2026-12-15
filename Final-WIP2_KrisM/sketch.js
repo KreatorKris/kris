@@ -9,7 +9,7 @@ To remove the ornaments, press any key.
 //declaring variables, but these are the 2 arrays
 let list = []
 let star;
-let xsize = treeXSize/treeheight * (mouseY-treetop)
+//let xsize = treeXSize/treeheight * (mouseY-treetop)
 
 function setup() { //runs once the sketch starts
 createCanvas(500, 500); //the canvas
