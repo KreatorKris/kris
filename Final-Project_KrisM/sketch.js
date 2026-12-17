@@ -6,13 +6,13 @@ To remove the ornaments, press any key.
 
 */
 
-//declaring variables, but these are the 2 arrays
-let list = []
-let star;
-let treeXSize = 190 
-let treeheight = 300
-let treeXCenter = 250
-let treetop = 50
+//declaring variables
+let list = [] //the arrays for the ornaments
+let star; // variable for adding a star image
+let treeXSize = 190 //half of tree from center
+let treeheight = 300 //height of the tree
+let treeXCenter = 250 //the center of the tree
+let treetop = 50 // the top of the tree
 
 function setup() { //runs once the sketch starts
 createCanvas(500, 500); //the canvas
@@ -33,8 +33,8 @@ background(255, 195, 0);
   square(200, 350, 100);
 //tree width/2 = 190 
 //tree width = 380
-//tre//the star
- 
+
+//the star
 noStroke();
   fill("yellow"); height = 300
 
@@ -114,10 +114,10 @@ let triangleBottom = triangleTop + triangleHeight
 
 let xsize = triangleWidth/triangleHeight * (mouseY-triangleTop)
 
-let rightside = triangleCenter + xsize 
-let leftside = triangleCenter - xsize
-let triangleinside = mouseX > leftside && mouseX < rightside && mouseY > triangleTop && mouseY < triangleBottom;
-return triangleinside;
+let rightside = triangleCenter + xsize //right side of tree
+let leftside = triangleCenter - xsize //left side of tree
+let triangleinside = mouseX > leftside && mouseX < rightside && mouseY > triangleTop && mouseY < triangleBottom; //having the mouse within the tree to place the ornaments
+return triangleinside; //returns the value
 
 
 }
@@ -131,38 +131,35 @@ if it is, an ornament will be added to the tree, if not then nothing will be add
 if(key === 'r'){ 
   print("Circle")
 let ornament = new Ornament(mouseX, mouseY, "Circle");
-list.push(ornament)
+list.push(ornament) //method: adds the red circle ornament.
   print("list", list)
 }
 
 if(key === 'y'){
 let ornament = new Ornament(mouseX, mouseY, "Square");
-list.push(ornament)
+list.push(ornament) //method: adds the yellow square ornament.
 
 }
 
 if(key === 'b'){
   print("Triangle")
 let ornament = new Ornament(mouseX, mouseY, "Triangle");
-list.push(ornament);
+list.push(ornament); //method: adds the blue triangle ornament. 
 }
 
 if(key === 's'){
-    saveCanvas(libraries/Star.png)
-  }
+  saveCanvas(libraries/Star.png)
+}
 
 
 //delete ornaments when a key is pressed
 
   if(key === 'backspace'){ print("Delete")
 list.pop(); //removes last saved position in array
-
-}
-}}
+}}}
 
 
 /*Example used to help with class: https://p5js.org/reference/p5/class/ */
-
 class Ornament{
   constructor(tempX, tempY, tempShape){
     this.size = 25
