@@ -148,7 +148,7 @@ list.push(ornament);
 }
 
 if(key === 's'){
-    saveCanvas(myCanvas.png)
+    saveCanvas(libraries/Star.png)
   }
 
 
