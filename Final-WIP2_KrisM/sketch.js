@@ -9,7 +9,10 @@ To remove the ornaments, press any key.
 //declaring variables, but these are the 2 arrays
 let list = []
 let star;
-//let xsize = treeXSize/treeheight * (mouseY-treetop)
+let treeXSize = 190
+let treeheight = 300
+let treeXCenter = 250
+let treetop = 50
 
 function setup() { //runs once the sketch starts
 createCanvas(500, 500); //the canvas
@@ -19,6 +22,9 @@ createCanvas(500, 500); //the canvas
 function draw(){ //will draw tree, stars and ornaments within {}
 background(255, 195, 0);
   
+
+
+
 //the tree
   noStroke()
   fill("green"); //color of tree
@@ -104,13 +110,28 @@ for(let i = 0; i < list.length; i++) { /*the for loop repeats the ornament code 
   list[i].show()
   // print("Red Ornament")
 }}
+
 /*NTS: the "for" loop goes through all the positions saved in the arrays and draws a circle&line for every ornament.
 the array is saving where to draw and the loop goes through the saved place to draw and draws it.*/
 
+//checking if the mouse is inside the tree, so we can only put the ornaments in this space.
+function treeSpace(triangleCenter, triangleTop, triangleWidth, triangleHeight){
+let triangleBottom = triangleTop + triangleHeight
+
+let xsize = triangleWidth/triangleHeight * (mouseY-triangleTop)
+
+let rightside = triangleCenter + xsize 
+let leftside = triangleCenter - xsize
+let triangleinside = mouseX > leftside && mouseX < rightside && mouseY > triangleTop && mouseY < triangleBottom;
+return triangleinside;
+
+
+}
 
 //add ornaments when mouse is pressed
 function keyPressed() {
-if (mouseX > 60 && mouseX < 440 ) { /*the if statement will check if the mouse is between 60 and 440(the tree).
+if (treeSpace(treeXCenter, treetop, triangleWidth, triangleHeight)){
+/*the if statement will check if the mouse is between 60 and 440(the tree).
 if it is, an ornament will be added to the tree, if not then nothing will be added.*/
 
 if(key === 'r'){ 
