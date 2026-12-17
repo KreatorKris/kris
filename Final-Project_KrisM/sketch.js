@@ -1,7 +1,7 @@
 /*Kris M.
 Title: The process of putting up a christmas tree
-Instructions: Press your mouse to put up ornaments onto the tree!
-To remove the ornaments, press any key.
+Instructions: Press the keys shown on screen (R, Y, B) to put up ornaments onto the tree!
+To remove the ornaments, press the Backspace key.
 
 
 */
@@ -95,6 +95,10 @@ noStroke();
 
   fill("blue");
   text("B Key = Blue triangle ornament", 10, 90);
+
+  fill("black");
+  text("Backspace key = ", 10, 110);
+  text("remove last ornament", 10, 127);
 
 //more ornaments
   // print("Red ornament", list)
