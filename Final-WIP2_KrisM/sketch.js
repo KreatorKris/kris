@@ -125,13 +125,13 @@ let leftside = triangleCenter - xsize
 let triangleinside = mouseX > leftside && mouseX < rightside && mouseY > triangleTop && mouseY < triangleBottom;
 return triangleinside;
 
-
 }
+
 
 //add ornaments when mouse is pressed
 function keyPressed() {
 if (treeSpace(treeXCenter, treetop, triangleWidth, triangleHeight)){
-/*the if statement will check if the mouse is between 60 and 440(the tree).
+/*the if statement will check if the mouse is between the tree
 if it is, an ornament will be added to the tree, if not then nothing will be added.*/
 
 if(key === 'r'){ 
