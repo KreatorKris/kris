@@ -9,7 +9,7 @@ To remove the ornaments, press any key.
 //declaring variables
 let list = [] //the arrays for the ornaments
 let star; // variable for adding a star image
-let treeXSize = 190 //half of tree from center
+let treeWidth = 190 //half of tree from center
 let treeheight = 300 //height of the tree
 let treeXCenter = 250 //the center of the tree
 let treetop = 50 // the top of the tree
@@ -123,24 +123,24 @@ return triangleinside; //returns the value
 
 //add ornaments when mouse is pressed
 function keyPressed() {
-if (treeSpace(treeXCenter, treetop, triangleWidth, triangleHeight)){
+if (treeSpace(treeXCenter, treetop, treeWidth, treeheight)){
 /*the if statement will check if the mouse is between 60 and 440(the tree).
 if it is, an ornament will be added to the tree, if not then nothing will be added.*/
 
-if(key === 'r'){ 
+if(key === 'r'){ //checks if r key is pressed 
   print("Circle")
 let ornament = new Ornament(mouseX, mouseY, "Circle");
 list.push(ornament) //method: adds the red circle ornament.
   print("list", list)
 }
 
-if(key === 'y'){
+if(key === 'y'){ //checks if y key is pressed
 let ornament = new Ornament(mouseX, mouseY, "Square");
 list.push(ornament) //method: adds the yellow square ornament.
 
 }
 
-if(key === 'b'){
+if(key === 'b'){ //checks if b key is pressed
   print("Triangle")
 let ornament = new Ornament(mouseX, mouseY, "Triangle");
 list.push(ornament); //method: adds the blue triangle ornament. 
@@ -153,7 +153,7 @@ if(key === 's'){
 
 //delete ornaments when a key is pressed
 
-  if(key === 'backspace'){ print("Delete")
+  if(key === 'Backspace'){ print("Delete")
 list.pop(); //removes last saved position in array
 }}}
 
