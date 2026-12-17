@@ -119,7 +119,6 @@ let leftside = triangleCenter - xsize //left side of tree
 let triangleinside = mouseX > leftside && mouseX < rightside && mouseY > triangleTop && mouseY < triangleBottom; //having the mouse within the tree to place the ornaments
 return triangleinside; //returns the value
 
-
 }
 
 //add ornaments when mouse is pressed
@@ -181,7 +180,6 @@ class Ornament{
     }
 /*NTS: the "for" loop goes through all the positions saved in the arrays and draws a circle&line for every ornament.
 the array is saving where to draw and the loop goes through the saved place to draw and draws it.*/
-
     
     else if(this.shape == "Square"){
     strokeWeight(2);
