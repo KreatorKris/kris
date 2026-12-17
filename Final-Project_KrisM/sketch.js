@@ -9,7 +9,7 @@ To remove the ornaments, press any key.
 //declaring variables, but these are the 2 arrays
 let list = []
 let star;
-let treeXSize = 190
+let treeXSize = 190 
 let treeheight = 300
 let treeXCenter = 250
 let treetop = 50
@@ -21,10 +21,6 @@ createCanvas(500, 500); //the canvas
 
 function draw(){ //will draw tree, stars and ornaments within {}
 background(255, 195, 0);
-  
-
-
-
 //the tree
   noStroke()
   fill("green"); //color of tree
@@ -35,14 +31,12 @@ background(255, 195, 0);
   noStroke()
   fill(100, 20, 0);
   square(200, 350, 100);
-
-
-//the star
-  noStroke();
-  fill("yellow");
 //tree width/2 = 190 
 //tree width = 380
-//tree height = 300
+//tre//the star
+ 
+noStroke();
+  fill("yellow"); height = 300
 
 //top point
   triangle(250, 5, 235, 45, 265, 45);
