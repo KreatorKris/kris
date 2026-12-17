@@ -168,8 +168,6 @@ class Ornament{
   }
 
 
-
-
   show(){ //print("Red Ornament")
     if(this.shape == "Circle"){
     strokeWeight(2);
