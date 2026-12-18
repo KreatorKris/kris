@@ -8,16 +8,21 @@ To remove the ornaments, press the Backspace key.
 
 //declaring variables
 let list = [] //the arrays for the ornaments
-let star; // variable for adding a star image
+let star; // declares for the imagw to be called 'star'
 let treeWidth = 190 //half of tree from center
 let treeheight = 300 //height of the tree
 let treeXCenter = 250 //the center of the tree
 let treetop = 50 // the top of the tree
 
 function setup() { //runs once the sketch starts
-createCanvas(500, 500); //the canvas
+createCanvas(500, 500); //the canvas\
+imageMode(CENTER);
 }
 
+//will load in the star picture ontop of the tree
+function preload(){
+  star = loadImage("libraries/Star.png");
+}
 
 function draw(){ //will draw tree, stars and ornaments within {}
 background(255, 195, 0);
@@ -34,27 +39,23 @@ background(255, 195, 0);
 //tree width/2 = 190 
 //tree width = 380
 
-//the star
+image(star, 250, 50, 100, 90); //the star image location
+
+/*//the star
 noStroke();
   fill("yellow"); height = 300
-
 //top point
   triangle(250, 5, 235, 45, 265, 45);
-
   //upper right point
   triangle(290, 30, 255, 45, 265, 60);
-
 //lower right point
   triangle(280, 75, 255, 55, 250, 70);
-
 //lower left point
   triangle(220, 75, 250, 55, 250, 70);
-
 //upper left point
   triangle(210, 30, 245, 45, 235, 60);
-
 //fill in middle
-  circle(250, 50, 25);
+  circle(250, 50, 25);*/
 
   /*//circle ornament
   strokeWeight(2)
@@ -100,6 +101,7 @@ noStroke();
   text("Backspace key = ", 10, 110);
   text("remove last ornament", 10, 127);
 
+
 //more ornaments
   // print("Red ornament", list)
 for(let i = 0; i < list.length; i++) { /*the for loop repeats the ornament code for every ornament in the arrays.
@@ -108,21 +110,17 @@ for(let i = 0; i < list.length; i++) { /*the for loop repeats the ornament code 
   list[i].show()
   // print("Red Ornament")
 }}
-
 /*NTS: the "for" loop goes through all the positions saved in the arrays and draws a circle&line for every ornament.
 the array is saving where to draw and the loop goes through the saved place to draw and draws it.*/
 
 //checking if the mouse is inside the tree, so we can only put the ornaments in this space.
 function treeSpace(triangleCenter, triangleTop, triangleWidth, triangleHeight){
 let triangleBottom = triangleTop + triangleHeight
-
 let xsize = triangleWidth/triangleHeight * (mouseY-triangleTop)
-
 let rightside = triangleCenter + xsize //right side of tree
 let leftside = triangleCenter - xsize //left side of tree
 let triangleinside = mouseX > leftside && mouseX < rightside && mouseY > triangleTop && mouseY < triangleBottom; //having the mouse within the tree to place the ornaments
 return triangleinside; //returns the value
-
 }
 
 //add ornaments when mouse is pressed
@@ -141,7 +139,6 @@ list.push(ornament) //method: adds the red circle ornament.
 if(key === 'y'){ //checks if y key is pressed
 let ornament = new Ornament(mouseX, mouseY, "Square");
 list.push(ornament) //method: adds the yellow square ornament.
-
 }
 
 if(key === 'b'){ //checks if b key is pressed
@@ -150,8 +147,9 @@ let ornament = new Ornament(mouseX, mouseY, "Triangle");
 list.push(ornament); //method: adds the blue triangle ornament. 
 }
 
-if(key === 's'){
-  saveCanvas(libraries/Star.png)
+/*if(key === 's'){
+  let ornament = new Ornament(mouseX, mouseY, "Star");
+  list.push(ornament);*/
 }
 
 
@@ -159,7 +157,7 @@ if(key === 's'){
 
   if(key === 'Backspace'){ print("Delete")
 list.pop(); //removes last saved position in array
-}}}
+}}
 
 
 /*Example used to help with class: https://p5js.org/reference/p5/class/ */
@@ -171,7 +169,6 @@ class Ornament{
     this.shape = tempShape
   }
 
-
   show(){ //print("Red Ornament")
     if(this.shape == "Circle"){
     strokeWeight(2);
@@ -180,8 +177,6 @@ class Ornament{
     fill("red");
     circle(this.x, this.y, this.size); //will draw the red circle at the saved x and y position. 20 means 20 wide (keeps the circle in its consisant size)
     }
-/*NTS: the "for" loop goes through all the positions saved in the arrays and draws a circle&line for every ornament.
-the array is saving where to draw and the loop goes through the saved place to draw and draws it.*/
     
     else if(this.shape == "Square"){
     strokeWeight(2);
@@ -198,13 +193,11 @@ the array is saving where to draw and the loop goes through the saved place to d
     line(this.x, this.y, this.x, this.y - this.size/2);
     fill("blue");
     triangle(this.x, this.y, this.x-this.size/2, this.y+this.size, this.x+this.size/2, this.y+this.size);
-    
     }
+    
+    /* else if(this.shape == "Star"){
+      loadImage('libraries/Star.png')*/
+      
+    }}
 
 
-
-  }
-
-
-
-}
