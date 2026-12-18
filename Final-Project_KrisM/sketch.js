@@ -20,7 +20,7 @@ imageMode(CENTER);
 }
 
 //will load in the star picture ontop of the tree
-function preload(){
+function preload(){ //i used my midterm to help me with loading the image
   star = loadImage("libraries/Star.png");
 }
 
@@ -39,7 +39,7 @@ background(255, 195, 0);
 //tree width/2 = 190 
 //tree width = 380
 
-image(star, 250, 50, 100, 90); //the star image location
+image(star, 250, 40, 100, 90); //the star image location
 
 /*//the star
 noStroke();
@@ -158,6 +158,10 @@ list.push(ornament); //method: adds the blue triangle ornament.
   if(key === 'Backspace'){ print("Delete")
 list.pop(); //removes last saved position in array
 }}
+
+/*if(keyCode === 'ENTER'){
+  saveCanvas("MyChristmasTree", "png") //trying to make it so that if you press the enter key you can save/ downlaod the tree to your files
+}*/
 
 
 /*Example used to help with class: https://p5js.org/reference/p5/class/ */
